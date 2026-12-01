@@ -53,6 +53,7 @@ export default function QuietShell({children}:{children:React.ReactNode}){
    <nav className={f.footLinks} aria-label="Contact">
     <span className={f.emailGroup}><a href={`mailto:${profile.email}`} title={profile.email}>Email</a><button type="button" className={`${s.copy} ${f.copyButton}`} data-state={copied} aria-label="Copy email address" title={copied==='done'?'Copied':profile.email} onClick={copyEmail}><span className={f.copyIcon}><CopyIcon/></span><span className={f.checkIcon}><CheckIcon/></span></button><span className={s.srOnly} role="status">{copied==='done'?'Email address copied':copied==='failed'?'Couldn’t copy. Use the Email link.':''}</span></span>
     <a href={profile.calendar} target="_blank" rel="noreferrer">Book a call</a>
+    <a href={profile.source} target="_blank" rel="noreferrer" title="This site is open source">Source</a>
     <a href="#main">Back to top</a>
    </nav>
   </div>
