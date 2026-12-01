@@ -3,7 +3,6 @@
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px;margin-bottom:6px}
 .head h2{margin:0!important;font-size:14px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:0!important;color:var(--muted)!important}
 .more{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);transition:color 150ms ease}
-.more::after{content:"→";display:inline-block;transition:transform 220ms var(--ease)}
 
 .rows{list-style:none;margin:0;padding:0}
 /* The row reaches 10px past the column on each side so its hover wash has room, while the text stays aligned. */
@@ -25,7 +24,6 @@ a.row:focus-visible{outline:2px solid var(--accent);outline-offset:0}
  a.row:hover .arrow,a.row:focus-visible .arrow{opacity:1;transform:none}
  a.row:hover .meta{color:var(--ink)}
  .more:hover{color:var(--ink)}
- .more:hover::after{transform:translateX(3px)}
 }
 @media (max-width:640px){
  .row{flex-direction:column;align-items:flex-start;gap:1px;padding-block:9px}
@@ -33,4 +31,4 @@ a.row:focus-visible{outline:2px solid var(--accent);outline-offset:0}
  .metaWrap{max-width:none;justify-content:flex-start;margin-top:4px}
  .arrow{opacity:.6;transform:none}
 }
-@media (prefers-reduced-motion:reduce){.row,.label,.arrow,.more::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.row,.label,.arrow{transition:none}}
