@@ -15,7 +15,7 @@ export const moreProjects:QuietProject[]=[
 ];
 export const allProjects:QuietProject[]=[...featuredProjects,...moreProjects];
 export const personalProfiles=[
- {name:'Letterboxd',handle:'Sumit232',href:'https://letterboxd.com/Sumit232/',logo:'/logos/letterboxd.svg',image:'/previews/profile-letterboxd.jpg',note:'Films, favourites, and the things that stay with me.'},
- {name:'Spotify',handle:'jeezzzzz',href:'https://open.spotify.com/user/31awex72i3siw7q6tpbvml5n2vri',logo:'/logos/spotify.svg',image:'/previews/profile-spotify.jpg',note:'The playlists I come back to.'},
- {name:'Duolingo',handle:'ohsumitlearn',href:'https://www.duolingo.com/profile/ohsumitlearn',logo:'/logos/duolingo.svg',image:'/brands/duo.png',note:'Learning Spanish, one lesson at a time.'},
+ {name:'Letterboxd',handle:'Sumit232',href:'https://letterboxd.com/Sumit232/',logo:'/logos/letterboxd.svg',note:'Films, favourites, and the things that stay with me.'},
+ {name:'Spotify',handle:'jeezzzzz',href:'https://open.spotify.com/user/31awex72i3siw7q6tpbvml5n2vri',logo:'/logos/spotify.svg',note:'The playlists I come back to.'},
+ {name:'Duolingo',handle:'ohsumitlearn',href:'https://www.duolingo.com/profile/ohsumitlearn',logo:'/logos/duolingo.svg',note:'Learning Spanish, one lesson at a time.'},
 ];

@@ -43,64 +43,8 @@ export const experience = [
 ];
 
 export const stack = [
-  {
-    title: "Languages",
-    tools: [
-      ["TypeScript", "typescript"],
-      ["JavaScript", "javascript"],
-      ["Python", "python"],
-    ],
-  },
-  {
-    title: "Interfaces",
-    tools: [
-      ["React", "react"],
-      ["Next.js", "nextjs"],
-      ["Tailwind CSS", "tailwind"],
-      ["shadcn/ui", "shadcn"],
-      ["Radix UI", "radix"],
-      ["Motion", "motion"],
-      ["Paper Shaders", "paper"],
-    ],
-  },
-  {
-    title: "Design",
-    tools: [
-      ["Figma", "figma"],
-      ["Paper", "paper"],
-    ],
-  },
-  {
-    title: "Backend & shipping",
-    tools: [
-      ["Node.js", "node"],
-      ["Supabase", "supabase"],
-      ["PostgreSQL", "postgres"],
-      ["Clerk", "clerk"],
-      ["Stripe", "stripe"],
-    ],
-  },
-  {
-    title: "AI workflows",
-    tools: [
-      ["Claude Code", "claude"],
-      ["Codex", "codex"],
-      ["OpenCode", "opencode"],
-      ["Antigravity", "antigravity"],
-    ],
-  },
-];
-
-export const moreTools = [
-  ["GitHub", "github"],
-  ["Vercel", "vercel"],
-  ["Docker", "docker"],
-  ["Zod", "zod"],
-  ["Redux", "redux"],
-  ["Firebase", "firebase"],
-  ["Prisma", "prisma"],
-  ["MongoDB", "mongodb"],
-  ["Redis", "redis"],
-  ["Bun", "bun"],
-  ["n8n", "n8n"],
+  { title: "Build", tools: [["TypeScript", "typescript"], ["React", "react"], ["Next.js", "nextjs"], ["Tailwind CSS", "tailwind"], ["Motion", "motion"]] },
+  { title: "Design", tools: [["Figma", "figma"], ["Paper", "paper"], ["Paper Shaders", "paper"]] },
+  { title: "Ship", tools: [["Supabase", "supabase"], ["Stripe", "stripe"], ["Vercel", "vercel"]] },
+  { title: "AI", tools: [["Claude Code", "claude"], ["Codex", "codex"]] },
 ];

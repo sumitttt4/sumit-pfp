@@ -30,8 +30,6 @@
 .footLinks a{transition:color 150ms ease}
 .emailGroup{display:inline-flex;align-items:center;gap:4px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:8px;font:400 12px/1.5 var(--label);color:var(--muted)}
-.visitors{display:inline-flex;align-items:center;gap:7px;margin:0!important;font:400 12px/1.5 var(--label);font-variant-numeric:tabular-nums;color:var(--muted)}
-.visitors i{width:6px;height:6px;border-radius:50%;background:#2ca64b}
 
 
 @media (hover:hover) and (pointer:fine){
