@@ -16,9 +16,9 @@ const ext={target:'_blank',rel:'noreferrer'};
 /* "Aug 2026 to Present" → "since 2026", "Feb 2026 to Jun 2026" → "2026". */
 const years=(date:string)=>{const [a,b]=date.split(' to ').map(d=>d==='Present'?'now':d.match(/\d{4}/)?.[0]);return b==='now'?`since ${a}`:!b||a===b?a:`${a} to ${b}`};
 const collections=[
- {key:'writing',label:'Writing',meta:'Notes from making things',href:'/blog'},
- {key:'craft',label:'Craft',meta:'Tools and taste',href:'/craft'},
- {key:'about',label:'About',meta:'A little beyond the browser',href:'/about'},
+ {key:'writing',label:'Writing',meta:'On building, and on life',href:'/blog'},
+ {key:'craft',label:'Craft',meta:'Tools I use',href:'/craft'},
+ {key:'about',label:'About',meta:'Me, outside work',href:'/about'},
  {key:'resume',label:'Résumé',meta:'For hiring managers',href:profile.resume},
 ];
 const latest=[...posts].sort((a,b)=>new Date(b.date).getTime()-new Date(a.date).getTime()).slice(0,4);
