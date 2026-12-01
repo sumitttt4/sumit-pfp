@@ -22,7 +22,7 @@ export default function QuietShell({children}:{children:React.ReactNode}){
  const [menu,setMenu]=useState(false);const header=useRef<HTMLElement>(null);
  useEffect(()=>{setMenu(false)},[path]);
  useEffect(()=>{if(!menu)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenu(false)};const outside=(e:PointerEvent)=>{if(!header.current?.contains(e.target as Node))setMenu(false)};addEventListener('keydown',key);document.addEventListener('pointerdown',outside);return()=>{removeEventListener('keydown',key);document.removeEventListener('pointerdown',outside)}},[menu]);
- /* In-page links (Back to top, Email me) glide instead of jumping; page navigation stays instant. */
+ /* In-page links glide instead of jumping; page navigation stays instant. */
  useEffect(()=>{const click=(e:MouseEvent)=>{const a=(e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const target=document.getElementById(a.hash.slice(1));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.hash)};document.addEventListener('click',click);return()=>document.removeEventListener('click',click)},[]);
  const [copied,setCopied]=useState<'idle'|'done'|'failed'>('idle');const copyTimer=useRef<ReturnType<typeof setTimeout>>();
  useEffect(()=>()=>clearTimeout(copyTimer.current),[]);
@@ -54,7 +54,6 @@ export default function QuietShell({children}:{children:React.ReactNode}){
     <span className={f.emailGroup}><a href={`mailto:${profile.email}`} title={profile.email}>Email</a><button type="button" className={`${s.copy} ${f.copyButton}`} data-state={copied} aria-label="Copy email address" title={copied==='done'?'Copied':profile.email} onClick={copyEmail}><span className={f.copyIcon}><CopyIcon/></span><span className={f.checkIcon}><CheckIcon/></span></button><span className={s.srOnly} role="status">{copied==='done'?'Email address copied':copied==='failed'?'Couldn’t copy. Use the Email link.':''}</span></span>
     <a href={profile.calendar} target="_blank" rel="noreferrer">Book a call</a>
     <a href={profile.source} target="_blank" rel="noreferrer" title="This site is open source">Source</a>
-    <a href="#main">Back to top</a>
    </nav>
   </div>
   <div className={f.meta}><VisitorCount/>{updated&&<span>Last updated · {updated}</span>}</div>
