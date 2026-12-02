@@ -148,7 +148,7 @@
 :global(.dark) .quiet{--paper:#000;--ink:#ededed;--muted:#aaa;--line:#343434;--surface:#111;--raised:#171717;color-scheme:dark}
 :global(.dark) .sun{opacity:1;transform:rotate(0) scale(1)}
 :global(.dark) .moon{opacity:0;transform:rotate(45deg) scale(.7)}
-:global(.dark) .toolLogo[src*="claude"],:global(.dark) .toolLogo[src*="nextjs"],:global(.dark) .toolLogo[src*="github"],:global(.dark) .toolLogo[src*="vercel"],:global(.dark) .toolLogo[src*="radix"],:global(.dark) .toolLogo[src*="shadcn"],:global(.dark) .toolLogo[src*="prisma"],:global(.dark) .toolLogo[src*="opencode"]{filter:invert(1)}
+:global(.dark) .toolLogo[src*="polar"],:global(.dark) .toolLogo[src*="nextjs"],:global(.dark) .toolLogo[src*="github"],:global(.dark) .toolLogo[src*="vercel"],:global(.dark) .toolLogo[src*="radix"],:global(.dark) .toolLogo[src*="shadcn"],:global(.dark) .toolLogo[src*="prisma"],:global(.dark) .toolLogo[src*="opencode"]{filter:invert(1)}
 :global(.dark) .inlineLink > a,:global(.dark) .editorialLink,:global(.dark) .smallWork a{ text-decoration-color:#666!important }
 @media (hover:hover) and (pointer:fine){
  .theme:hover,.copy:hover{background:var(--surface)}
