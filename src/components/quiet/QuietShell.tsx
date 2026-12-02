@@ -8,6 +8,7 @@ import {revealQuietPage} from '@/lib/quiet-snake';
 import {revealOnScroll} from '@/lib/reveal';
 import {CheckIcon,CopyIcon,GithubIcon,ThemeIcon,XIcon} from './Icons';
 import PaperSky from './PaperSky';
+import VisitorCount from './VisitorCount';
 import s from './Quiet.module.css';
 import f from './Frame.module.css';
 const built=process.env.NEXT_PUBLIC_BUILD_DATE;
@@ -55,7 +56,7 @@ export default function QuietShell({children}:{children:React.ReactNode}){
     <a href={profile.source} target="_blank" rel="noreferrer" title="This site is open source">Source</a>
    </nav>
   </div>
-  {updated&&<div className={f.meta}><span>Last updated · {updated}</span></div>}
+  <div className={f.meta}><VisitorCount/>{updated&&<span>Last updated · {updated}</span>}</div>
  </footer>
  </div>
  </div>;

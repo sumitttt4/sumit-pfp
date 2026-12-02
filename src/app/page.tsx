@@ -13,8 +13,10 @@ import h from '@/components/quiet/Home.module.css';
 export const metadata:Metadata={title:'Sumit Sharma · Design engineer',description:'Design engineer. I build for the web and make small, focused tools.',alternates:{canonical:'/'}};
 const project=(slug:string)=>featuredProjects.find(p=>p.slug===slug)!;
 const ext={target:'_blank',rel:'noreferrer'};
-/* "Aug 2026 to Present" → "since 2026", "Feb 2026 to Jun 2026" → "2026". */
-const years=(date:string)=>{const [a,b]=date.split(' to ').map(d=>d==='Present'?'now':d.match(/\d{4}/)?.[0]);return b==='now'?`since ${a}`:!b||a===b?a:`${a} to ${b}`};
+/* "Aug 2026 to Present" → "August 2026 to present"; "Feb 2026 to Jun 2026" → "February to June 2026". */
+const MONTHS:Record<string,string>={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+const full=(d:string)=>d.replace(/^([A-Z][a-z]{2})\b/,m=>MONTHS[m]??m);
+const years=(date:string)=>{const [a,b]=date.split(' to ');if(b==='Present')return `${full(a)} to present`;if(!b)return full(a);const [am,ay]=a.split(' '),[bm,by]=b.split(' ');return ay===by?`${full(am)} to ${full(bm)} ${by}`:`${full(a)} to ${full(b)}`};
 const collections=[
  {key:'writing',label:'Writing',meta:'On building, and on life',href:'/blog'},
  {key:'craft',label:'Craft',meta:'Tools I use',href:'/craft'},
