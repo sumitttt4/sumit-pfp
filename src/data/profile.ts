@@ -35,7 +35,7 @@ export const experience = [
   {
     company: "Metry AI",
     role: "Frontend Design Intern",
-    date: "Aug 2025",
+    date: "Aug 2025 to Jan 2026",
     current: false,
     description:
       "Worked on React and TypeScript interfaces and component library improvements.",
@@ -45,6 +45,6 @@ export const experience = [
 export const stack = [
   { title: "Build", tools: [["TypeScript", "typescript"], ["React", "react"], ["Next.js", "nextjs"], ["Tailwind CSS", "tailwind"], ["Motion", "motion"]] },
   { title: "Design", tools: [["Figma", "figma"], ["Paper", "paper"], ["Paper Shaders", "paper"]] },
-  { title: "Ship", tools: [["Supabase", "supabase"], ["Stripe", "stripe"], ["Vercel", "vercel"]] },
+  { title: "Ship", tools: [["Supabase", "supabase"], ["Polar", "polar.png"], ["Vercel", "vercel"]] },
   { title: "AI", tools: [["Claude Code", "claude"], ["Codex", "codex"]] },
 ];
