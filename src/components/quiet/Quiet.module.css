@@ -145,11 +145,11 @@
 .quiet :global(.project-image-frame img){object-fit:cover;object-position:top}
 .quiet :global(.glyph-project h2){font-size:18px;font-weight:500;line-height:1.6;margin:28px 0 15px}
 .quiet :global(.glyph-project p){font-size:15px;line-height:1.85;color:var(--muted)}
-:global(.dark) .quiet{--paper:#000;--ink:#ededed;--muted:#aaa;--line:#343434;--surface:#111;--raised:#171717;color-scheme:dark}
-:global(.dark) .sun{opacity:1;transform:rotate(0) scale(1)}
-:global(.dark) .moon{opacity:0;transform:rotate(45deg) scale(.7)}
-:global(.dark) .toolLogo[src*="polar"],:global(.dark) .toolLogo[src*="nextjs"],:global(.dark) .toolLogo[src*="github"],:global(.dark) .toolLogo[src*="vercel"],:global(.dark) .toolLogo[src*="radix"],:global(.dark) .toolLogo[src*="shadcn"],:global(.dark) .toolLogo[src*="prisma"],:global(.dark) .toolLogo[src*="opencode"]{filter:invert(1)}
-:global(.dark) .inlineLink > a,:global(.dark) .editorialLink,:global(.dark) .smallWork a{ text-decoration-color:#666!important }
+:global(.dark) .quiet,:global(.blueprint) .quiet{--paper:#000;--ink:#ededed;--muted:#aaa;--line:#343434;--surface:#111;--raised:#171717;color-scheme:dark}
+:global(.dark) .sun,:global(.blueprint) .sun{opacity:1;transform:rotate(0) scale(1)}
+:global(.dark) .moon,:global(.blueprint) .moon{opacity:0;transform:rotate(45deg) scale(.7)}
+:global(.dark) .toolLogo[src*="polar"],:global(.dark) .toolLogo[src*="nextjs"],:global(.dark) .toolLogo[src*="github"],:global(.dark) .toolLogo[src*="vercel"],:global(.dark) .toolLogo[src*="radix"],:global(.dark) .toolLogo[src*="shadcn"],:global(.dark) .toolLogo[src*="prisma"],:global(.dark) .toolLogo[src*="opencode"],:global(.blueprint) .toolLogo[src*="polar"],:global(.blueprint) .toolLogo[src*="nextjs"],:global(.blueprint) .toolLogo[src*="github"],:global(.blueprint) .toolLogo[src*="vercel"],:global(.blueprint) .toolLogo[src*="radix"],:global(.blueprint) .toolLogo[src*="shadcn"],:global(.blueprint) .toolLogo[src*="prisma"],:global(.blueprint) .toolLogo[src*="opencode"]{filter:invert(1)}
+:global(.dark) .inlineLink > a,:global(.dark) .editorialLink,:global(.dark) .smallWork a,:global(.blueprint) .inlineLink > a,:global(.blueprint) .editorialLink,:global(.blueprint) .smallWork a{ text-decoration-color:#666!important }
 @media (hover:hover) and (pointer:fine){
  .theme:hover,.copy:hover{background:var(--surface)}
  .navigation nav a:hover,.quietLink:hover{color:var(--ink)!important}
@@ -325,7 +325,7 @@
 .personalBeliefs p,.beliefIntro{font-size:14px;line-height:1.85;color:var(--muted);margin:0}
 .beliefIntro{margin-bottom:18px!important}
 .headingWord{animation:none}
-:global(.dark) .activityBoard{--green-0:#142017;--green-1:#173d23;--green-2:#236e35;--green-3:#35a24b;--green-4:#76d37d}
+:global(.dark) .activityBoard,:global(.blueprint) .activityBoard{--green-0:#142017;--green-1:#173d23;--green-2:#236e35;--green-3:#35a24b;--green-4:#76d37d}
 @media(max-width:640px){.timelineTop{display:block}.timelineTop > span{display:block;margin:3px 0}.activityControls{gap:4px 12px}.timeline li{padding-left:19px}}
 @media(prefers-reduced-motion:reduce){.activityGrid [data-snake-body]{transition:none!important}.activityGrid [data-snake-tongue]{animation:none;transform:none}}
 
@@ -388,3 +388,7 @@
 .shaderShelf figcaption{display:flex;flex-direction:column;gap:2px;padding:10px 2px 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .shaderShelf figcaption strong{font-weight:550;color:var(--ink)}
 @media (max-width:640px){.shaderShelf{grid-template-columns:1fr 1fr}.shaderShelf figure:last-child{display:none}}
+
+
+/* Blueprint: deep navy paper with a fine grain. */
+:global(.blueprint) .quiet{--paper:#162556;--ink:#eef1fb;--muted:#a3aed3;--line:#2e3d73;--surface:#1d2e66;--raised:#203372;color-scheme:dark}
