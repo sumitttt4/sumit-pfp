@@ -13,10 +13,12 @@ import s from './Quiet.module.css';
 import f from './Frame.module.css';
 const built=process.env.NEXT_PUBLIC_BUILD_DATE;
 const updated=built?new Date(built).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):null;
+const looks=['light','blueprint','dark'];
 const links=[['Work','/projects'],['Writing','/blog'],['About','/about'],['Craft','/craft']];
 export default function QuietShell({children}:{children:React.ReactNode}){
  const shell=useRef<HTMLDivElement>(null);const path=usePathname();const {resolvedTheme,setTheme}=useTheme();
- const toggleTheme=useCallback(()=>setTheme(resolvedTheme==='dark'?'light':'dark'),[resolvedTheme,setTheme]);
+ /* Three looks, one tap each: paper, blueprint, night. */
+ const toggleTheme=useCallback(()=>setTheme(looks[(looks.indexOf(resolvedTheme??'light')+1)%looks.length]),[resolvedTheme,setTheme]);
  useEffect(()=>{if(shell.current)return revealQuietPage(shell.current)},[path]);
  useEffect(()=>revealOnScroll(),[path]);
  const [menu,setMenu]=useState(false);const header=useRef<HTMLElement>(null);
@@ -37,7 +39,7 @@ export default function QuietShell({children}:{children:React.ReactNode}){
    <a className={`${f.iconButton} ${f.social}`} href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon/></a>
    <a className={`${f.iconButton} ${f.social}`} href={profile.twitter} target="_blank" rel="noreferrer" aria-label="X"><XIcon/></a>
    <span className={f.divider}/>
-   <button className={`${s.theme} ${f.iconButton}`} type="button" aria-label="Toggle colour theme" onClick={toggleTheme}><ThemeIcon/></button>
+   <button className={`${s.theme} ${f.iconButton}`} type="button" aria-label="Change look" title={`Look: ${resolvedTheme==='blueprint'?'Blueprint':resolvedTheme==='dark'?'Night':'Paper'}`} onClick={toggleTheme}><ThemeIcon/></button>
    <button className={f.menuButton} type="button" aria-expanded={menu} aria-controls="phone-menu" aria-label={menu?'Close menu':'Open menu'} onClick={()=>setMenu(v=>!v)}><span/><span/><span/></button>
   </div>
   <div id="phone-menu" className={f.menu} ref={el=>{if(el)el.inert=!menu}}>

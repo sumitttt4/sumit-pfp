@@ -1,7 +1,7 @@
 /* The canvas: a framed column with crosshair marks where section rules meet the rails. */
 .canvas{overflow-x:clip;--accent:#e8552a;--accent-soft:color-mix(in srgb,var(--accent) 8%,transparent);--label:var(--font-manrope),var(--font-portfolio),sans-serif;--gutter:32px;--frame:704px;--cols:12;--gap:16px;
  background-color:var(--paper)}
-:global(.dark) .canvas{--accent:#ff6f43}
+:global(.dark) .canvas,:global(.blueprint) .canvas{--accent:#ff6f43}
 .canvas ::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
 .canvas :is(a,button,input,summary):focus-visible{outline-color:var(--accent)}
 
@@ -85,3 +85,8 @@
 .copyButton[data-state=done] .copyIcon{opacity:0;transform:scale(.6);filter:blur(2px)}
 .copyButton[data-state=done] .checkIcon{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){.copyIcon,.checkIcon{transition:none}}
+
+
+/* Blueprint grain, fixed to the window. */
+:global(.blueprint) .canvas{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");background-size:160px 160px;background-attachment:fixed}
+:global(.blueprint) .frame{background:transparent}
