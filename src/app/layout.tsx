@@ -66,6 +66,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <ThemeProvider
           attribute="class"
+          themes={["light","blueprint","dark"]}
           defaultTheme="system"
           enableSystem
         >
