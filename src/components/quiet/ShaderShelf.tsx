@@ -15,9 +15,9 @@ export default function ShaderShelf(){
   const sync=()=>setLive(seen&&!reduce.matches&&!document.hidden);
   const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()});io.observe(el);document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
   return()=>{io.disconnect();document.removeEventListener('visibilitychange',sync);reduce.removeEventListener('change',sync)}},[]);
- const dark=resolvedTheme==='dark',fill={position:'absolute',inset:0,width:'100%',height:'100%'} as const,speed=(n:number)=>live?n:0;
+ const dark=resolvedTheme==='dark'||resolvedTheme==='blueprint',blueprint=resolvedTheme==='blueprint',fill={position:'absolute',inset:0,width:'100%',height:'100%'} as const,speed=(n:number)=>live?n:0;
  const items=[
-  {name:'Dithering',shader:<Dithering style={fill} colorBack={dark?'#000000':'#faf8f3'} colorFront={dark?'#7aa2ff':'#2457ea'} shape="simplex" type="8x8" size={2.5} scale={.45} speed={speed(.4)}/>},
+  {name:'Dithering',shader:<Dithering style={fill} colorBack={blueprint?'#162556':dark?'#000000':'#faf8f3'} colorFront={blueprint?'#9db4ff':dark?'#7aa2ff':'#2457ea'} shape="simplex" type="8x8" size={2.5} scale={.45} speed={speed(.4)}/>},
   {name:'Mesh Gradient',shader:<MeshGradient style={fill} colors={['#e8552a','#f3b38a','#2457ea','#faf8f3']} distortion={.8} swirl={.35} speed={speed(.35)}/>},
   {name:'Grain Gradient',shader:<GrainGradient style={fill} colorBack={dark?'#0a0a0a':'#1b1410'} colors={['#ff6f43','#ffc39e','#7aa2ff','#2457ea']} softness={.7} intensity={.5} noise={.35} shape="corners" speed={speed(.5)}/>},
  ];

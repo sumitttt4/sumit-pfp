@@ -5,13 +5,14 @@ import {useTheme} from 'next-themes';
 import s from './PaperSky.module.css';
 
 const Dithering=dynamic(()=>import('@paper-design/shaders-react').then(m=>m.Dithering),{ssr:false});
+const MeshGradient=dynamic(()=>import('@paper-design/shaders-react').then(m=>m.MeshGradient),{ssr:false});
 
 /**
  * Full-bleed animated sky: a Paper Shaders dither (simplex noise through an 8x8 Bayer matrix) behind the top of every page.
  * It lives in the shell, so it keeps moving across navigation. On hover, a dithered ripple follows the pointer.
  * Everything stands still off-screen, in a hidden tab, or for reduced motion.
  */
-const colors={light:{front:'#2457eaf2',back:'#2457ea00'},dark:{front:'#7aa2ffe6',back:'#0b1b5000'}};
+const colors={light:{front:'#2457eaf2',back:'#2457ea00'},dark:{front:'#7aa2ffe6',back:'#0b1b5000'},blueprint:{front:'#9db4ffd9',back:'#16255600'}};
 const fill={position:'absolute',inset:0,width:'100%',height:'100%'} as const;
 
 export default function PaperSky(){
@@ -35,9 +36,14 @@ export default function PaperSky(){
   addEventListener('pointermove',move,{passive:true});document.documentElement.addEventListener('pointerleave',leave);
   return()=>{io.disconnect();document.removeEventListener('visibilitychange',vis);reduce.removeEventListener('change',sync);removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',leave)};
  },[]);
- const c=colors[resolvedTheme==='dark'?'dark':'light'];
+ const c=colors[resolvedTheme==='dark'||resolvedTheme==='blueprint'?resolvedTheme:'light'];
+ const blue=resolvedTheme==='blueprint';
  return <div ref={ref} className={s.sky} aria-hidden="true" data-ready={mounted?'':undefined}>
-  {mounted&&<Dithering style={fill} colorBack={c.back} colorFront={c.front} shape="simplex" type="8x8" size={3} scale={.75} speed={live?.22:0} offsetY={-.1}/>}
+  {/* Blueprint gets a finer, softer dither over a gentle blue glow; Paper and Night keep the original sky. */}
+  {mounted&&blue&&<MeshGradient style={{...fill,opacity:.55}} colors={['#9db4ff00','#9db4ff55','#7aa2ff66','#9db4ff22']} distortion={.9} swirl={.4} speed={live?.12:0}/>}
+  {mounted&&(blue
+   ?<Dithering style={fill} colorBack={c.back} colorFront={c.front} shape="simplex" type="4x4" size={2} scale={.55} speed={live?.22:0} offsetY={-.1}/>
+   :<Dithering style={fill} colorBack={c.back} colorFront={c.front} shape="simplex" type="8x8" size={3} scale={.75} speed={live?.22:0} offsetY={-.1}/>)}
   <div ref={lens} className={s.lens} data-on={hover?'':undefined}>{mounted&&<Dithering style={fill} colorBack={c.back} colorFront={c.front} shape="ripple" type="4x4" size={3} scale={.9} speed={hover?1:0}/>}</div>
  </div>;
 }
