@@ -15,15 +15,6 @@ export const profile = {
 
 export const experience = [
   {
-    company: "Craon",
-    href: "https://craon.ai",
-    role: "Frontend Engineer · Contract",
-    date: "Aug 2026 to Present",
-    current: true,
-    description:
-      "Building an AI video editor. Working on the mobile editing experience, subtitles, timeline interactions, and frontend performance.",
-  },
-  {
     company: "Glyph",
     href: "https://glyph.software",
     role: "Founder & Developer",
@@ -31,14 +22,6 @@ export const experience = [
     current: false,
     description:
       "Designed, built, and launched a brand identity generator, from the product experience to payments and launch.",
-  },
-  {
-    company: "Metry AI",
-    role: "Frontend Design Intern",
-    date: "Aug 2025 to Jan 2026",
-    current: false,
-    description:
-      "Worked on React and TypeScript interfaces and component library improvements.",
   },
 ];
 

@@ -6,8 +6,7 @@
   --sketch: rgba(44, 40, 36, 0.72);
   --surface: #f1ede5;
   --raised: #fffdf9;
-  --accent-blue: #2346d8;
-  --accent-orange: #ff4500;
+  --scrim: rgba(255, 253, 249, 0.84);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
   min-height: 100svh;
@@ -28,9 +27,8 @@
   --line: #282828;
   --sketch: rgba(236, 234, 228, 0.65);
   --surface: #131313;
-  --raised: #0c0c0c;
-  --accent-blue: #4f78ff;
-  --accent-orange: #ff581a;
+  --raised: #0a0a0a;
+  --scrim: rgba(10, 10, 10, 0.78);
 }
 
 :global(.blueprint) .page {
@@ -41,13 +39,12 @@
   --sketch: rgba(238, 241, 251, 0.72);
   --surface: #1d2e66;
   --raised: #1a2c63;
-  --accent-blue: #7ea3ff;
-  --accent-orange: #ff7a45;
+  --scrim: rgba(26, 44, 99, 0.78);
 }
 
 .sheet {
   width: 100%;
-  max-width: 448px;
+  max-width: 468px;
   display: flex;
   flex-direction: column;
 }
@@ -147,13 +144,12 @@
 
 .headline {
   margin: 0;
-  font-size: 34px;
-  line-height: 1.05;
+  font-size: 31px;
+  line-height: 1.06;
   font-weight: 400;
   letter-spacing: 0.01em;
-  max-width: 24ch;
   color: var(--ink);
-  transform: rotate(-0.6deg);
+  transform: rotate(-0.5deg);
   transform-origin: left center;
 }
 
@@ -299,20 +295,19 @@
   transition: opacity 200ms var(--ease), transform 200ms var(--ease);
 }
 
-/* Hand-drawn CSS Animation Showcase Box */
+/* Hand-drawn Dither Showcase Box */
 .showcaseWrap {
   margin-top: 34px;
 }
 
 .showcaseCard {
   position: relative;
-  min-height: 196px;
-  padding: 28px 24px 20px;
+  height: 196px;
+  padding: 24px 24px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  justify-content: flex-end;
   cursor: pointer;
   user-select: none;
   border-radius: 20px;
@@ -330,6 +325,40 @@
   outline-offset: 4px;
 }
 
+.ditherStage {
+  position: absolute;
+  inset: 5px;
+  border-radius: 15px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.92;
+  transition: opacity 240ms ease;
+}
+
+.captionScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--scrim) 0%,
+    color-mix(in srgb, var(--scrim) 68%, transparent) 38%,
+    transparent 76%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.captionText {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 36px;
+  line-height: 0.95;
+  color: var(--ink);
+  transform: rotate(-0.8deg);
+  transition: transform 240ms var(--ease);
+}
+
 .sketchFrame {
   position: absolute;
   inset: 0;
@@ -337,129 +366,8 @@
   height: 100%;
   color: var(--sketch);
   pointer-events: none;
+  z-index: 3;
   transition: color 220ms ease;
-}
-
-.ambientGlow {
-  position: absolute;
-  width: 240px;
-  height: 120px;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in srgb, var(--accent-blue) 22%, transparent) 0%,
-    color-mix(in srgb, var(--accent-orange) 10%, transparent) 45%,
-    transparent 75%
-  );
-  filter: blur(22px);
-  opacity: 0.72;
-  pointer-events: none;
-  animation: glowDrift 5.5s ease-in-out infinite alternate;
-  transition: opacity 300ms ease, transform 420ms var(--ease);
-}
-
-@keyframes glowDrift {
-  0% {
-    transform: translateX(-56%) scale(0.94);
-  }
-  100% {
-    transform: translateX(-44%) scale(1.08);
-  }
-}
-
-/* Pure-CSS Halftone Kinetic Matrix (echoes avatar.jpg) */
-.stage {
-  position: relative;
-  z-index: 1;
-  height: 88px;
-  width: 100%;
-  display: grid;
-  place-items: center;
-  perspective: 540px;
-}
-
-.halftoneField {
-  display: grid;
-  grid-template-columns: repeat(11, 10px);
-  grid-template-rows: repeat(5, 10px);
-  gap: 7px;
-  align-items: center;
-  justify-items: center;
-  transform-style: preserve-3d;
-  transition: transform 520ms var(--ease);
-}
-
-.halftoneDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2.5px;
-  background: var(--ink);
-  will-change: transform, opacity, background-color;
-  animation: halftoneRipple 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-  animation-delay: calc(var(--d) * -0.22s);
-  transition: border-radius 360ms var(--ease), background-color 320ms ease;
-}
-
-.halftoneDot:nth-child(3n) {
-  background: var(--accent-blue);
-}
-
-.halftoneDot:nth-child(17n) {
-  background: var(--accent-orange);
-}
-
-@keyframes halftoneRipple {
-  0%,
-  100% {
-    transform: scale(0.34) translateY(3px);
-    opacity: 0.22;
-  }
-  45% {
-    transform: scale(1.16) translateY(-5px);
-    opacity: 0.98;
-  }
-  70% {
-    transform: scale(0.72) translateY(0);
-    opacity: 0.55;
-  }
-}
-
-/* Click-toggled Prism Wave mode (pure CSS) */
-.showcaseCard[data-mode="prism"] .halftoneField {
-  transform: rotateX(46deg) rotateZ(-14deg) scale(1.06);
-}
-
-.showcaseCard[data-mode="prism"] .halftoneDot {
-  border-radius: 50%;
-  animation: halftonePrism 2.1s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
-  animation-delay: calc((var(--c) * 0.08s) + (var(--r) * 0.1s));
-}
-
-@keyframes halftonePrism {
-  0%,
-  100% {
-    transform: translateZ(-6px) scale(0.45);
-    opacity: 0.28;
-  }
-  50% {
-    transform: translateZ(20px) scale(1.22);
-    opacity: 1;
-  }
-}
-
-/* Handwritten caption inside box */
-.captionText {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  font-size: 35px;
-  line-height: 0.95;
-  color: var(--ink);
-  transform: rotate(-0.8deg);
-  transition: transform 240ms var(--ease);
 }
 
 /* Desktop hover polish */
@@ -491,7 +399,7 @@
     color: var(--ink);
   }
 
-  .showcaseCard:hover .ambientGlow {
+  .showcaseCard:hover .ditherStage {
     opacity: 1;
   }
 
@@ -511,27 +419,10 @@
   }
 
   .headline {
-    font-size: 29px;
-  }
-
-  .halftoneField {
-    gap: 5px;
-    transform: scale(0.92);
+    font-size: 26px;
   }
 
   .captionText {
     font-size: 31px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .halftoneDot,
-  .ambientGlow {
-    animation: none !important;
-  }
-
-  .halftoneDot {
-    opacity: 0.65;
-    transform: scale(0.8);
   }
 }

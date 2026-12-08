@@ -1,24 +1,30 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useTheme } from "next-themes";
+import { useEffect, useRef, useState } from "react";
 import { experience, profile } from "@/data/profile";
 import { featuredProjects } from "@/data/quiet";
 import s from "./designengineer.module.css";
 
-type StageMode = "ripple" | "prism";
+const Dithering = dynamic(
+  () => import("@paper-design/shaders-react").then((m) => m.Dithering),
+  { ssr: false }
+);
 
-const COLS = 11;
-const ROWS = 5;
-const DOTS = Array.from({ length: COLS * ROWS }, (_, index) => {
-  const col = index % COLS;
-  const row = Math.floor(index / COLS);
-  const dx = col - (COLS - 1) / 2;
-  const dy = row - (ROWS - 1) / 2;
-  const dist = Math.hypot(dx * 0.85, dy * 1.2);
-  return { index, col, row, dist };
-});
+type DitherShape = "warp" | "sphere" | "ripple" | "swirl";
+
+const SHAPES: DitherShape[] = ["sphere", "warp", "ripple", "swirl"];
+
+const DITHER_COLORS = {
+  light: { front: "#2457ea", back: "#fffdf9" },
+  dark: { front: "#7aa2ff", back: "#0a0a0a" },
+  blueprint: { front: "#9db4ff", back: "#1a2c63" },
+};
+
+const COMPACT_PROJECTS = featuredProjects.slice(0, 4);
 
 function extractYear(dateStr: string): string {
   const match = dateStr.match(/\b(20\d{2})\b/);
@@ -64,9 +70,7 @@ function HandGitHubIcon() {
 }
 
 function WorkMark({ company }: { company: string }) {
-  const key = company.toLowerCase();
-
-  if (key === "glyph") {
+  if (company.toLowerCase() === "glyph") {
     return (
       <span className={s.workIcon} aria-hidden="true">
         <Image
@@ -77,14 +81,6 @@ function WorkMark({ company }: { company: string }) {
           unoptimized
           className={s.brandMark}
         />
-      </span>
-    );
-  }
-
-  if (key === "craon") {
-    return (
-      <span className={s.workIcon} aria-hidden="true">
-        <span className={`${s.handwritten} ${s.aiMark}`}>AI</span>
       </span>
     );
   }
@@ -109,14 +105,49 @@ function WorkMark({ company }: { company: string }) {
   );
 }
 
-const COMPACT_PROJECTS = featuredProjects.slice(0, 4);
-
 export default function DesignEngineerPage({
   handwrittenClassName,
 }: {
   handwrittenClassName: string;
 }) {
-  const [stageMode, setStageMode] = useState<StageMode>("ripple");
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [live, setLive] = useState(false);
+  const [shapeIdx, setShapeIdx] = useState(0);
+
+  useEffect(() => {
+    setMounted(true);
+    const el = cardRef.current;
+    if (!el) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let seen = false;
+    const sync = () => setLive(seen && !reduce.matches && !document.hidden);
+    const io = new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting;
+      sync();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    reduce.addEventListener("change", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      reduce.removeEventListener("change", sync);
+    };
+  }, []);
+
+  const shape = SHAPES[shapeIdx];
+  const palette =
+    resolvedTheme === "blueprint"
+      ? DITHER_COLORS.blueprint
+      : resolvedTheme === "light"
+        ? DITHER_COLORS.light
+        : DITHER_COLORS.dark;
+
+  function cycleShape() {
+    setShapeIdx((i) => (i + 1) % SHAPES.length);
+  }
 
   return (
     <div className={`${s.page} ${handwrittenClassName}`}>
@@ -176,7 +207,9 @@ export default function DesignEngineerPage({
 
         <section className={s.intro}>
           <h1 className={`${s.handwritten} ${s.headline}`}>
-            hello my name is sumit and i am a design engineer
+            hello my name is sumit and i am a design
+            <br />
+            engineer
           </h1>
         </section>
 
@@ -244,9 +277,7 @@ export default function DesignEngineerPage({
                     />
                   )}
                   <span className={s.projectName}>{project.name}</span>
-                  <span className={s.projectHint}>
-                    {project.tagline}
-                  </span>
+                  <span className={s.projectHint}>{project.tagline}</span>
                 </a>
               </li>
             ))}
@@ -255,24 +286,49 @@ export default function DesignEngineerPage({
 
         <section
           className={s.showcaseWrap}
-          aria-label="Interactive CSS animation showcase"
+          aria-label="Interactive dither animation showcase"
         >
           <div
+            ref={cardRef}
             className={s.showcaseCard}
-            data-mode={stageMode}
-            onClick={() =>
-              setStageMode((m) => (m === "ripple" ? "prism" : "ripple"))
-            }
+            data-shape={shape}
+            onClick={cycleShape}
             role="button"
             tabIndex={0}
-            aria-label="CSS animation showcase. Click to toggle motion."
+            aria-label={`Live dither shader (${shape}). Click to switch pattern.`}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                setStageMode((m) => (m === "ripple" ? "prism" : "ripple"));
+                cycleShape();
               }
             }}
           >
+            <div className={s.ditherStage} aria-hidden="true">
+              {mounted && (
+                <Dithering
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                  }}
+                  colorBack={palette.back}
+                  colorFront={palette.front}
+                  shape={shape}
+                  type="4x4"
+                  size={2.5}
+                  scale={shape === "sphere" ? 0.95 : 0.72}
+                  speed={live ? 0.42 : 0}
+                />
+              )}
+            </div>
+
+            <div className={s.captionScrim} aria-hidden="true" />
+
+            <p className={`${s.handwritten} ${s.captionText}`}>
+              ... some CSS animation
+            </p>
+
             <svg
               className={s.sketchFrame}
               viewBox="0 0 460 190"
@@ -289,30 +345,6 @@ export default function DesignEngineerPage({
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
-
-            <div className={s.ambientGlow} aria-hidden="true" />
-
-            <div className={s.stage} aria-hidden="true">
-              <div className={s.halftoneField}>
-                {DOTS.map((dot) => (
-                  <span
-                    key={dot.index}
-                    className={s.halftoneDot}
-                    style={
-                      {
-                        "--d": dot.dist.toFixed(2),
-                        "--c": dot.col,
-                        "--r": dot.row,
-                      } as React.CSSProperties
-                    }
-                  />
-                ))}
-              </div>
-            </div>
-
-            <p className={`${s.handwritten} ${s.captionText}`}>
-              ... some CSS animation
-            </p>
           </div>
         </section>
       </main>
