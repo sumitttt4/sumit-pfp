@@ -179,7 +179,7 @@ export default function DesignEngineerPage({
             </span>
             <span className={s.identityText}>
               <span className={s.name}>{profile.name}</span>
-              <span className={s.domain}>sumitsharma.pro</span>
+              <span className={s.domain}>{profile.twitterHandle}</span>
             </span>
           </Link>
 
