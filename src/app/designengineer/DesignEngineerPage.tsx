@@ -1,0 +1,321 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { experience, profile } from "@/data/profile";
+import { featuredProjects } from "@/data/quiet";
+import s from "./designengineer.module.css";
+
+type StageMode = "ripple" | "prism";
+
+const COLS = 11;
+const ROWS = 5;
+const DOTS = Array.from({ length: COLS * ROWS }, (_, index) => {
+  const col = index % COLS;
+  const row = Math.floor(index / COLS);
+  const dx = col - (COLS - 1) / 2;
+  const dy = row - (ROWS - 1) / 2;
+  const dist = Math.hypot(dx * 0.85, dy * 1.2);
+  return { index, col, row, dist };
+});
+
+function extractYear(dateStr: string): string {
+  const match = dateStr.match(/\b(20\d{2})\b/);
+  return match ? match[1] : dateStr;
+}
+
+function HandXIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.6 4.4 15.8 19.6h3.7L8.2 4.4z" />
+      <path d="M18.9 4.6 5.1 19.5" />
+    </svg>
+  );
+}
+
+function HandGitHubIcon() {
+  return (
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.55"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.2 5.4c.1-1 .9-1.8 2-1.9 3.8-.3 7.8-.2 11.7.1 1.2.1 2 .9 2.1 2.1.3 4.1.2 8.2-.2 12.2-.1 1.1-1 1.9-2.1 2-3.9.3-7.9.3-11.7-.1-1.1-.1-1.9-1-2-2.1-.2-4-.1-8.2.2-12.3Z" />
+      <path d="M9.6 19.2v-2.2c0-.6.2-1.1.6-1.4-2-.2-4-.9-4-4.1 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.4 8.4 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.3 0 3.2-2 3.9-4 4.1.4.3.7.9.7 1.8v1.8" />
+    </svg>
+  );
+}
+
+function WorkMark({ company }: { company: string }) {
+  const key = company.toLowerCase();
+
+  if (key === "glyph") {
+    return (
+      <span className={s.workIcon} aria-hidden="true">
+        <Image
+          src="/brands/glyph.svg"
+          alt=""
+          width={18}
+          height={18}
+          unoptimized
+          className={s.brandMark}
+        />
+      </span>
+    );
+  }
+
+  if (key === "craon") {
+    return (
+      <span className={s.workIcon} aria-hidden="true">
+        <span className={`${s.handwritten} ${s.aiMark}`}>AI</span>
+      </span>
+    );
+  }
+
+  return (
+    <span className={s.workIcon} aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="5.4" r="2.1" />
+        <path d="M6.4 10.2c1.8 1.5 3.6 2 5.6 2s3.8-.5 5.6-2" />
+        <path d="M9.1 12.1c-.2 2.3-.4 4.5-.2 6.8l3.1-2.1 3.1 2.1c.2-2.3 0-4.5-.2-6.8" />
+      </svg>
+    </span>
+  );
+}
+
+const COMPACT_PROJECTS = featuredProjects.slice(0, 4);
+
+export default function DesignEngineerPage({
+  handwrittenClassName,
+}: {
+  handwrittenClassName: string;
+}) {
+  const [stageMode, setStageMode] = useState<StageMode>("ripple");
+
+  return (
+    <div className={`${s.page} ${handwrittenClassName}`}>
+      <main className={s.sheet}>
+        <header className={s.header}>
+          <Link href="/" className={s.identity} title="Back to sumitsharma.pro">
+            <span className={s.avatarWrap}>
+              <Image
+                src="/avatar.jpg"
+                alt={profile.name}
+                width={44}
+                height={44}
+                className={s.avatar}
+                priority
+              />
+              <svg
+                className={s.avatarRing}
+                viewBox="0 0 48 48"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M24.8 2.2C36.6 2.5 45.9 11.4 45.7 23.8C45.5 36.1 35.8 45.8 23.6 45.7C11.4 45.5 2.1 35.9 2.3 23.9C2.5 12.1 11.8 2.4 23.5 2.2"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+            <span className={s.identityText}>
+              <span className={s.name}>{profile.name}</span>
+              <span className={s.domain}>sumitsharma.pro</span>
+            </span>
+          </Link>
+
+          <div className={s.socials}>
+            <a
+              href={profile.twitter}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="X"
+              className={s.socialBtn}
+            >
+              <HandXIcon />
+            </a>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className={s.socialBtn}
+            >
+              <HandGitHubIcon />
+            </a>
+          </div>
+        </header>
+
+        <section className={s.intro}>
+          <h1 className={`${s.handwritten} ${s.headline}`}>
+            hello my name is sumit and i am a design engineer
+          </h1>
+        </section>
+
+        <section className={s.section} aria-labelledby="work-heading">
+          <h2 id="work-heading" className={`${s.handwritten} ${s.workHeading}`}>
+            WORK
+          </h2>
+          <ul className={s.workList}>
+            {experience.map((item) => (
+              <li key={item.company} className={s.workRow}>
+                <div className={s.workLeft}>
+                  <WorkMark company={item.company} />
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={s.workLink}
+                      title={`${item.company} - ${item.role}`}
+                    >
+                      {item.company}
+                    </a>
+                  ) : (
+                    <span
+                      className={s.workText}
+                      title={`${item.company} - ${item.role}`}
+                    >
+                      {item.company}
+                    </span>
+                  )}
+                </div>
+                <span className={`${s.handwritten} ${s.workYear}`}>
+                  {extractYear(item.date)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={s.section} aria-labelledby="projects-heading">
+          <h2
+            id="projects-heading"
+            className={`${s.handwritten} ${s.projectsHeading}`}
+          >
+            Projects
+          </h2>
+          <ul className={s.projectList}>
+            {COMPACT_PROJECTS.map((project) => (
+              <li key={project.slug} className={s.projectRow}>
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={s.projectLink}
+                  title={project.tagline ?? project.description}
+                >
+                  {project.logo && (
+                    <Image
+                      src={project.logo}
+                      alt=""
+                      width={15}
+                      height={15}
+                      unoptimized
+                      className={s.projectLogo}
+                    />
+                  )}
+                  <span className={s.projectName}>{project.name}</span>
+                  <span className={s.projectHint}>
+                    {project.tagline}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          className={s.showcaseWrap}
+          aria-label="Interactive CSS animation showcase"
+        >
+          <div
+            className={s.showcaseCard}
+            data-mode={stageMode}
+            onClick={() =>
+              setStageMode((m) => (m === "ripple" ? "prism" : "ripple"))
+            }
+            role="button"
+            tabIndex={0}
+            aria-label="CSS animation showcase. Click to toggle motion."
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setStageMode((m) => (m === "ripple" ? "prism" : "ripple"));
+              }
+            }}
+          >
+            <svg
+              className={s.sketchFrame}
+              viewBox="0 0 460 190"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 6.5C118 3.2 332 2.4 438 5.8C449.5 6.2 455.2 13.4 455.8 25.5C457.6 64 458.1 124 455.2 164.5C454.4 176.2 448.6 183.4 436.8 184.2C334 187.4 122 186.8 21.5 184.1C10.2 183.7 4.8 176.8 4.2 165.4C2.4 126 2.8 66 4.6 24.8C5.1 13.2 10.1 6.8 19 6.5Z"
+                stroke="currentColor"
+                strokeWidth="1.65"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+
+            <div className={s.ambientGlow} aria-hidden="true" />
+
+            <div className={s.stage} aria-hidden="true">
+              <div className={s.halftoneField}>
+                {DOTS.map((dot) => (
+                  <span
+                    key={dot.index}
+                    className={s.halftoneDot}
+                    style={
+                      {
+                        "--d": dot.dist.toFixed(2),
+                        "--c": dot.col,
+                        "--r": dot.row,
+                      } as React.CSSProperties
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+
+            <p className={`${s.handwritten} ${s.captionText}`}>
+              ... some CSS animation
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

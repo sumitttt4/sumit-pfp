@@ -3,5 +3,5 @@ import { usePathname } from 'next/navigation';
 import QuietShell from '@/components/quiet/QuietShell';
 export default function MinimalLayout({children}:{children:React.ReactNode}) {
  const path=usePathname();
- return path.startsWith('/keystatic')?<>{children}</>:<QuietShell>{children}</QuietShell>;
+ return path.startsWith('/keystatic') || path.startsWith('/designengineer')?<>{children}</>:<QuietShell>{children}</QuietShell>;
 }
