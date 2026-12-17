@@ -13,3 +13,5 @@ Glyph-Skill’s real SVG icon was downloaded from the icon link in its own site 
 Glaze's icon is the site's own `/glaze.svg`, downloaded from solid-glass.vercel.app on 3 November 2026. Slate's site draws its mark in HTML rather than an image file, so `slate.svg` redraws that mark (an rgb(255,91,31) tile, dark left half, white dot) as an SVG.
 
 Glyph-Skill's icon was refreshed from the site's current `/icon.svg` on 3 November 2026. Fedup Studio, Proofline and Musiclb icons were rechecked that day and are unchanged. Glyph's `/logo.svg` sits behind Vercel's bot checkpoint, so the existing mark (which matches the live header) is kept.
+
+IconsLab's icon is a close-up capture of the logo in iconslab.site's own header, taken on 17 December 2026, with the white page corners made transparent.

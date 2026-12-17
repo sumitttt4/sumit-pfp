@@ -10,7 +10,7 @@ import posts from '@/data/blog';
 import {experience,profile} from '@/data/profile';
 import {featuredProjects} from '@/data/quiet';
 import h from '@/components/quiet/Home.module.css';
-export const metadata:Metadata={title:'Sumit Sharma · Design engineer',description:'Design engineer. I build for the web and make small, focused tools.',alternates:{canonical:'/'}};
+export const metadata:Metadata={title:'Sumit Sharma · Design engineer',description:'Design engineer in India. I design and build interfaces for AI products, from Figma to production React. Open to remote roles and contract work.',alternates:{canonical:'/'}};
 const project=(slug:string)=>featuredProjects.find(p=>p.slug===slug)!;
 const ext={target:'_blank',rel:'noreferrer'};
 /* "Aug 2026 to Present" → "August 2026 to present"; "Feb 2026 to Jun 2026" → "February to June 2026". */
@@ -28,8 +28,9 @@ export default function Home(){return <>
  <section className={h.hero}>
   <div className={h.identity}><span className={h.avatar}><Image src="/avatar.jpg" alt="" fill sizes="56px" priority/></span><div><Greeting className={h.greeting}/><h1 className={h.name}>Sumit Sharma</h1><p className={h.role}>Design engineer</p></div></div>
   <div className={h.about}>
-   <p>I build for the web and make small, focused tools like <PreviewLink {...project('glyph')}/>, <PreviewLink {...project('glaze')}/> and <PreviewLink {...project('design-skill')}/>.</p>
-   <p>You can reach me on <a href={profile.github} {...ext}>GitHub</a>, <a href={profile.twitter} {...ext}>X</a> or by <a href={`mailto:${profile.email}`}>email</a>.</p>
+   <p>I design and build interfaces for AI products, from Figma to production React. I’m a frontend engineer at an AI startup, and I make small, focused tools like <PreviewLink {...project('glyph')}/>, <PreviewLink {...project('iconslab')}/> and <PreviewLink {...project('design-skill')}/>.</p>
+   <p>I’m based in India and overlap with US mornings. I’ve worked remotely with a team in Tokyo, and I’m open to remote roles and contract work.</p>
+   <p>You can <a href={profile.calendar} {...ext}>book a 15-minute call</a>, read my <a href={profile.resume} {...ext}>résumé</a>, or reach me on <a href={profile.linkedin} {...ext}>LinkedIn</a>, <a href={profile.github} {...ext}>GitHub</a>, <a href={profile.twitter} {...ext}>X</a> or by <a href={`mailto:${profile.email}`}>email</a>.</p>
   </div>
  </section>
  <section className={r.section}><SectionHead title="Collections"/><Rows items={collections}/></section>
