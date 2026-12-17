@@ -15,3 +15,4 @@ Glaze's icon is the site's own `/glaze.svg`, downloaded from solid-glass.vercel.
 Glyph-Skill's icon was refreshed from the site's current `/icon.svg` on 3 November 2026. Fedup Studio, Proofline and Musiclb icons were rechecked that day and are unchanged. Glyph's `/logo.svg` sits behind Vercel's bot checkpoint, so the existing mark (which matches the live header) is kept.
 
 IconsLab's icon is a close-up capture of the logo in iconslab.site's own header, taken on 17 December 2026, with the white page corners made transparent.
+- openskydive.png: OpenSkydive mark, cropped from the header of https://openskydive.live, 17 December 2026.

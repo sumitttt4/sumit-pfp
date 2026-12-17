@@ -11,3 +11,4 @@ On 3 November 2026 every project preview was recaptured from its live site at 14
 On 24 November 2026 the project previews were recaptured from their live sites at 1440×900: Design Skill (designskill.site, formerly Glyph-Skill), Glaze (glazeui.xyz), Slate (motion-videos-nine.vercel.app), Fedup Studio (fedup.studio), INeedThis (ineedthis.site, formerly File Studio), Proofline (proofline-lime.vercel.app) and Musiclb (musiclb.vercel.app, after closing its first-visit welcome dialog). Glyph (glyph.software) keeps its 3 November capture: its site showed a bot-protection check to the automated browser. The INeedThis logo is the site's own icon.
 
 On 17 December 2026 IconsLab (iconslab.site) was captured from its live homepage at 1440×900 for the home Projects list. Kestrel and BetterWispr for Windows have no capture yet; they show their name until a real screenshot is added.
+- openskydive-2026-12-17.jpg: screenshot of https://openskydive.live home page, 17 December 2026.
