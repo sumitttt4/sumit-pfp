@@ -7,10 +7,10 @@ import ProjectViews from '@/components/quiet/ProjectViews';
 import GithubActivity from '@/components/quiet/GithubActivity';
 import {Rows,SectionHead,rowStyles as r} from '@/components/quiet/Rows';
 import posts from '@/data/blog';
-import {experience,profile} from '@/data/profile';
+import {availability,experience,profile} from '@/data/profile';
 import {featuredProjects} from '@/data/quiet';
 import h from '@/components/quiet/Home.module.css';
-export const metadata:Metadata={title:'Sumit Sharma · Design engineer',description:'Design engineer. I build for the web and make small, focused tools.',alternates:{canonical:'/'}};
+export const metadata:Metadata={title:'Sumit Sharma · Design engineer',description:'Design engineer in India. I design and build product interfaces in React and Next.js, and make small, focused tools. Open to remote design engineer and founding engineer roles.',alternates:{canonical:'/'}};
 const project=(slug:string)=>featuredProjects.find(p=>p.slug===slug)!;
 const ext={target:'_blank',rel:'noreferrer'};
 /* "Aug 2026 to Present" → "August 2026 to present"; "Feb 2026 to Jun 2026" → "February to June 2026". */
@@ -29,12 +29,13 @@ export default function Home(){return <>
   <div className={h.identity}><span className={h.avatar}><Image src="/avatar.jpg" alt="" fill sizes="56px" priority/></span><div><Greeting className={h.greeting}/><h1 className={h.name}>Sumit Sharma</h1><p className={h.role}>Design engineer</p></div></div>
   <div className={h.about}>
    <p>I build for the web and make small, focused tools like <PreviewLink {...project('glyph')}/>, <PreviewLink {...project('glaze')}/> and <PreviewLink {...project('design-skill')}/>.</p>
-   <p>You can reach me on <a href={profile.github} {...ext}>GitHub</a>, <a href={profile.twitter} {...ext}>X</a> or by <a href={`mailto:${profile.email}`}>email</a>.</p>
+   <p>I’m open to {availability.roles}, {availability.terms}. I live in {profile.location} and work on IST. Here’s my <a href={profile.resume} {...ext}>résumé</a>, or <a href={profile.calendar} {...ext}>book a 15-minute call</a>.</p>
+   <p>You can also reach me by <a href={`mailto:${profile.email}`}>email</a>, on <a href={profile.linkedin} {...ext}>LinkedIn</a>, <a href={profile.twitter} {...ext}>X</a> or <a href={profile.github} {...ext}>GitHub</a>.</p>
   </div>
  </section>
  <section className={r.section}><SectionHead title="Collections"/><Rows items={collections}/></section>
  <section className={r.section}><ProjectViews title="Projects" storageKey="view-featured" projects={featuredProjects} more={<Link className={r.more} href="/projects">All</Link>}/></section>
- <section className={r.section}><SectionHead title="Experience"/><Rows items={experience.map(job=>({key:job.company,label:job.company,meta:`${job.role.split(' · ')[0]} · ${years(job.date)}`,href:job.href}))}/></section>
+ <section className={r.section}><SectionHead title="Experience"/><Rows items={experience.map(job=>({key:job.company,label:job.company,meta:`${job.role.split(' · ')[0]}${'remote' in job&&job.remote?`, ${job.remote}`:''} · ${years(job.date)}`,href:job.href}))}/></section>
  <section className={r.section}><SectionHead title="Latest writing" more={<Link className={r.more} href="/blog">All</Link>}/><Rows items={latest.map(p=>({key:p.slug,label:p.title,meta:new Date(p.date).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}),href:p.link??`/blog/${p.slug}`}))}/></section>
  <GithubActivity className={r.section} head={<SectionHead title="Activity" more={<a className={r.more} href={profile.github} {...ext}>@sumitttt4</a>}/>}/>
  </>}

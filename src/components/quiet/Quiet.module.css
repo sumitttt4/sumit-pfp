@@ -73,6 +73,7 @@
 .kicker{font-size:12px;letter-spacing:.025em;color:var(--muted);line-height:1.6;margin:0 0 13px!important}
 .pageIntro h1{font-size:28px;font-weight:500;line-height:1.35;letter-spacing:-.04em;margin:0 0 22px;text-wrap:balance}
 .pageIntro > p:not(.kicker){color:var(--muted);line-height:1.85}
+.note{margin:0 0 12px;max-width:620px;color:var(--muted);line-height:1.85;text-wrap:pretty}
 .beliefs p{font-size:15px;line-height:1.85;margin:0 0 23px}
 .beliefs strong{display:block;font-weight:500;margin-bottom:3px}
 .toolDetails{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}

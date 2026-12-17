@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sumitsharma.pro"),
   title: "Sumit Sharma · Design engineer",
   description:
-    "Design engineer. I build for the web and make small, focused tools.",
+    "Design engineer in India. I design and build product interfaces in React and Next.js, and make small, focused tools. Open to remote design engineer and founding engineer roles.",
   openGraph: {
     title: "Sumit Sharma · Design engineer",
     description:
-      "Design engineer. I build for the web and make small, focused tools.",
+      "Design engineer in India. I design and build product interfaces in React and Next.js, and make small, focused tools. Open to remote design engineer and founding engineer roles.",
     type: "website",
     url: "https://sumitsharma.pro",
     siteName: "Sumit Sharma",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     creator: "@sumitthq",
     title: "Sumit Sharma · Design engineer",
     description:
-      "Design engineer. I build for the web and make small, focused tools.",
+      "Design engineer in India. I design and build product interfaces in React and Next.js, and make small, focused tools. Open to remote design engineer and founding engineer roles.",
   },
 };
 
