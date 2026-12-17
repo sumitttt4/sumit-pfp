@@ -28,7 +28,7 @@ export default function Home(){return <>
  <section className={h.hero}>
   <div className={h.identity}><span className={h.avatar}><Image src="/avatar.jpg" alt="" fill sizes="56px" priority/></span><div><Greeting className={h.greeting}/><h1 className={h.name}>Sumit Sharma</h1><p className={h.role}>Design engineer</p></div></div>
   <div className={h.about}>
-   <p>I design and build interfaces for AI products, from Figma to production React. I’m a frontend engineer at an AI startup, and I make small, focused tools like <PreviewLink {...project('glyph')}/>, <PreviewLink {...project('iconslab')}/> and <PreviewLink {...project('design-skill')}/>.</p>
+   <p>I design and build interfaces for AI products, from Figma to production React. I’m a design engineer at an AI startup, where I work across design, frontend and backend, and I make small, focused tools like <PreviewLink {...project('glyph')}/>, <PreviewLink {...project('iconslab')}/> and <PreviewLink {...project('design-skill')}/>.</p>
    <p>I’m based in India and overlap with US mornings. I’ve worked remotely with a team in Tokyo, and I’m open to remote roles and contract work.</p>
    <p>You can <a href={profile.calendar} {...ext}>book a 15-minute call</a>, read my <a href={profile.resume} {...ext}>résumé</a>, or reach me on <a href={profile.linkedin} {...ext}>LinkedIn</a>, <a href={profile.github} {...ext}>GitHub</a>, <a href={profile.twitter} {...ext}>X</a> or by <a href={`mailto:${profile.email}`}>email</a>.</p>
   </div>

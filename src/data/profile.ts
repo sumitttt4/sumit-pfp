@@ -17,11 +17,11 @@ export const profile = {
 export const experience = [
   {
     company: "AI startup",
-    role: "Frontend Engineer",
+    role: "Design Engineer",
     date: "Aug 2026 to Present",
     current: true,
     description:
-      "Product design and frontend work on an AI product, from Figma to production React.",
+      "Design, frontend and backend for an AI product, from Figma to the API.",
   },
   {
     company: "Glyph",
