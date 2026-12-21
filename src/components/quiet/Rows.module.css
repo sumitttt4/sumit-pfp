@@ -12,7 +12,8 @@
 .arrow{display:inline-block;margin-left:5px;vertical-align:-1px;color:var(--muted);opacity:0;transform:translate(-3px,3px);transition:opacity 180ms ease,transform 220ms var(--ease)}
 .meta{flex:none;max-width:50%;text-align:right;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;transition:color 160ms ease}
 .metaWrap{flex:0 1 auto;max-width:68%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;font-size:14px;color:var(--muted)}
-.dot{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#2ca64b;vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,#2ca64b 18%,transparent)}
+.dot{--live:#25913f;display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--live);vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 18%,transparent)}
+:global(.dark) .dot,:global(.blueprint) .dot{--live:#2ca64b}
 .rows[data-wrap] .row{align-items:flex-start}
 
 /* Interactions: a soft wash on hover, a nudge and an arrow for links, a small press on tap, a clear ring for keyboards. */

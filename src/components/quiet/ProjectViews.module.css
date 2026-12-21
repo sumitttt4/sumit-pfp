@@ -3,7 +3,7 @@
 .tools{display:flex;align-items:center;gap:16px}
 .toggle{display:flex;gap:2px;font-size:13px}
 .toggle button{padding:2px 6px;border:0;border-radius:6px;background:none;color:var(--muted)!important;transition:color 150ms ease,background 150ms ease}
-.toggle button[aria-checked=true]{color:var(--ink)!important;background:var(--surface)}
+.toggle button[aria-pressed=true]{color:var(--ink)!important;background:var(--surface)}
 
 /* Inside rows, the preview link reads as plain text. */
 .list :global([data-preview-name]) > a{font-weight:400!important;text-decoration:none!important}

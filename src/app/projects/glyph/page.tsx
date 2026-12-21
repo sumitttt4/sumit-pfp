@@ -15,9 +15,16 @@ export default function GlyphProject() { return (
 <Link className="text-link" href="/blog/building-glyph">Building Glyph</Link>
 </div>
 </header>
+{/* Facts only, from this page and the Building Glyph post. */}
+<dl className="project-facts">
+<dt>Role</dt><dd>Solo: design, build, payments and launch</dd>
+<dt>Launched</dt><dd>February 2026, on X, Reddit and Peerlist</dd>
+<dt>Status</dt><dd>Live, paid product</dd>
+<dt>Outputs</dt><dd>Logo, palette, fonts, Tailwind config, CSS variables, a React logo component and a prompt for AI builders</dd>
+</dl>
 <figure className="project-visual">
 <div className="project-image-frame">
-<Image alt="The Glyph homepage: An identity for your next idea, with a product idea input and an example brand." fill priority quality={90} sizes="(max-width: 684px) calc(100vw - 40px), 680px" src="/previews/glyph-2026-11.jpg" />
+<Image alt="The Glyph homepage: Meet your new design team, with an idea or website input and example prompts." fill priority quality={90} sizes="(max-width: 684px) calc(100vw - 40px), 680px" src="/previews/glyph-2026-12-21.jpg" />
 </div>
 </figure>
 <div className="story-prose">
@@ -39,6 +46,15 @@ export default function GlyphProject() { return (
 <h2>What I learned</h2>
 <p>I built it for developers, but a lot of the people who paid were non-technical founders who just wanted a brand quickly. The code exports matter less to them than I expected.</p>
 <p>Payments are part of the product too. One subscriber paid and didn’t get access, and I fixed it by hand. That can’t be the plan, so getting access right is now as important to me as the generator.</p>
+</section>
+<section>
+<h2>Tradeoffs</h2>
+<p>I chose to end the flow in code, with grid-based SVG logos and exports for React and Tailwind, rather than a folder of files. That ties design decisions to implementation for developers, but it’s a weaker pitch for non-technical founders, and I haven’t settled how much the exports should lead.</p>
+<p>The manual fix for the access issue, an upgrade by hand and an extra month, worked for one subscriber. It wouldn’t work at any scale.</p>
+</section>
+<section>
+<h2>What’s next</h2>
+<p>I’m working on output quality and consistency, and deciding which improvements matter before making bigger changes.</p>
 <p>I wrote more about it in <Link className="inline-link" href="/blog/building-glyph">Building Glyph</Link>.</p>
 </section>
 </div>

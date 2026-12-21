@@ -17,6 +17,12 @@ export default function GlazeProject() { return (
 <a className="text-link" href="https://github.com/sumitttt4/glazeui" target="_blank" rel="noreferrer">Code on GitHub <Arrow/></a>
 </div>
 </header>
+<dl className="project-facts">
+<dt>Status</dt><dd>Open source</dd>
+<dt>Scope</dt><dd>93 components for interfaces, AI and voice, plus animated icons</dd>
+<dt>Finishes</dt><dd>Normal, Glass, Frost and Aurora</dd>
+<dt>Install</dt><dd>One shadcn command from a public registry</dd>
+</dl>
 <figure className="glyph-output">
 <Image alt="The same Join the beta card shown in the Normal, Glass, Frost and Aurora finishes." width={1600} height={674} priority sizes="(max-width: 684px) calc(100vw - 40px), 680px" src="/previews/glaze-finishes.jpg"/>
 <figcaption>One component in Normal, Glass, Frost and Aurora.</figcaption>

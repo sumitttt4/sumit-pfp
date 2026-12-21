@@ -15,6 +15,10 @@ export default function SlateProject() { return (
 <a className="text-link" href={`${site}/library`} target="_blank" rel="noreferrer">Browse the library <Arrow/></a>
 </div>
 </header>
+<dl className="project-facts">
+<dt>Status</dt><dd>Demo, in early access</dd>
+<dt>Preview</dt><dd>Remotion, re-rendered in the browser as you edit</dd>
+</dl>
 <figure className="glyph-output">
 <Image alt="Slate's live preview of The Benchmark beside the brand name, headline, website and colour fields." width={1600} height={641} priority sizes="(max-width: 684px) calc(100vw - 40px), 680px" src="/previews/slate-customize.jpg"/>
 <figcaption>Editing a film with a sample brand.</figcaption>

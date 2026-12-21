@@ -29,13 +29,14 @@ export default function Home(){return <>
   <div className={h.identity}><span className={h.avatar}><Image src="/avatar.jpg" alt="" fill sizes="56px" priority/></span><div><Greeting className={h.greeting}/><h1 className={h.name}>Sumit Sharma</h1><p className={h.role}>Design engineer</p></div></div>
   <div className={h.about}>
    <p>I design and build interfaces for AI products, from Figma to production React. I’m a design engineer at an AI startup, where I work across design, frontend and backend, and I make small, focused tools like <PreviewLink {...project('glyph')}/>, <PreviewLink {...project('iconslab')}/> and <PreviewLink {...project('design-skill')}/>.</p>
-   <p>I’m based in India and overlap with US mornings. I’ve worked remotely with a team in Tokyo, and I’m open to remote roles and contract work.</p>
+   <p>I’ve worked remotely with a team in Tokyo, and I’m open to remote roles and contract work.</p>
    <p>You can <a href={profile.calendar} {...ext}>book a 15-minute call</a>, read my <a href={profile.resume} {...ext}>résumé</a>, or reach me on <a href={profile.linkedin} {...ext}>LinkedIn</a>, <a href={profile.github} {...ext}>GitHub</a>, <a href={profile.twitter} {...ext}>X</a> or by <a href={`mailto:${profile.email}`}>email</a>.</p>
   </div>
  </section>
- <section className={r.section}><SectionHead title="Collections"/><Rows items={collections}/></section>
- <section className={r.section}><ProjectViews title="Projects" storageKey="view-featured" projects={featuredProjects} more={<Link className={r.more} href="/projects">All</Link>}/></section>
+{/* Selected work leads, right under the intro; Collections follow the experience. */}
+ <section className={r.section}><ProjectViews title="Selected work" storageKey="view-featured" projects={featuredProjects} more={<Link className={r.more} href="/projects">All</Link>}/></section>
  <section className={r.section}><SectionHead title="Experience"/><Rows items={experience.map(job=>({key:job.company,label:job.company,meta:`${job.role.split(' · ')[0]} · ${years(job.date)}`,href:job.href}))}/></section>
+ <section className={r.section}><SectionHead title="Collections"/><Rows items={collections}/></section>
  <section className={r.section}><SectionHead title="Latest writing" more={<Link className={r.more} href="/blog">All</Link>}/><Rows items={latest.map(p=>({key:p.slug,label:p.title,meta:new Date(p.date).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}),href:p.link??`/blog/${p.slug}`}))}/></section>
  <GithubActivity className={r.section} head={<SectionHead title="Activity" more={<a className={r.more} href={profile.github} {...ext}>@sumitttt4</a>}/>}/>
  </>}

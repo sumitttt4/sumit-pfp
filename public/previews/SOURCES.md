@@ -12,3 +12,4 @@ On 24 November 2026 the project previews were recaptured from their live sites a
 
 On 17 December 2026 IconsLab (iconslab.site) was captured from its live homepage at 1440×900 for the home Projects list. Kestrel and BetterWispr for Windows have no capture yet; they show their name until a real screenshot is added.
 - openskydive-2026-12-17.jpg: screenshot of https://openskydive.live home page, 17 December 2026.
+- glyph-2026-12-21.jpg: screenshot of https://glyph.software home page at 1440×900, 21 December 2026. It replaces glyph-2026-11.jpg.

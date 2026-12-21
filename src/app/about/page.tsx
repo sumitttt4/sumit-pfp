@@ -16,7 +16,7 @@ const beliefs=[
  {key:'building',label:'Building is only part of the work.',href:'https://medium.com/@sumitsharma9128/building-is-no-longer-the-hard-part-e83538ae79ad'},
 ];
 export default function About(){return <>
- <header className={s.pageIntro}><h1>About</h1><p>I’m Sumit Sharma, a design engineer. I build for the web, from the first interface to the details of how it works, and make small tools for people who build interfaces. I’m based in India, overlap with US mornings, and I’m open to remote roles and contract work.</p></header>
+ <header className={s.pageIntro}><h1>About</h1><p>I’m Sumit Sharma, a design engineer. I build for the web, from the first interface to the details of how it works, and make small tools for people who build interfaces. I’m open to remote roles and contract work.</p></header>
  <section className={r.section}><SectionHead title="Work with me"/><Rows items={contact}/></section>
  <section className={r.section}><SectionHead title="Outside work"/><AwayCards/></section>
  <section className={r.section}><SectionHead title="Things I believe"/><Rows items={beliefs}/></section>
