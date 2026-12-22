@@ -90,4 +90,4 @@ The MIT License doesn't cover:
 - **My content:** the writing, about text, résumé, photos and avatar.
 - **Project screenshots and logos:** those in `public/previews/`, `public/brands/` and `public/projects/` show my own and other people's products.
 - **Third-party logos:** those in `public/logos/` belong to their owners and are used only to show tools I use.
-- **Fonts:** the fonts in `src/app/fonts/` keep their own licenses. Figtree, Manrope and Noto Sans Devanagari ship with their license files.
+- **Fonts:** the fonts in `src/app/fonts/` are free fonts under the [SIL Open Font License 1.1](https://openfontlicense.org): Figtree, Manrope, Noto Sans Devanagari, Geist, Geist Mono and Reenie Beanie. Each license file is next to its font. Geist and Geist Mono share `Geist-LICENSE.txt`.
